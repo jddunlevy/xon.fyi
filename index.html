@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xon.fyi</title>
+  <meta name="description" content="xon.fyi — under construction">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23b5d6e8'/><rect x='4' y='7' width='8' height='3' fill='%23fbfdfe'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #b5d6e8;  /* baby blue sky */
+      --cloud:  #fbfdfe;
+      --text:   #41637a;
+      --muted:  #7699ad;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      overflow: hidden;
+    }
+
+    /* ── CLOUDS ─────────────────────────────────────────── */
+    .cloud {
+      position: fixed;
+      left: 0;
+      white-space: pre;
+      color: var(--cloud);
+      line-height: 1.15;
+      user-select: none;
+      pointer-events: none;
+      font-variant-ligatures: none;
+      animation: drift linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(-110%); }
+      to   { transform: translateX(100vw); }
+    }
+
+    /* nearer clouds: bigger, brighter, faster */
+    .cloud--1 { top:  9%;  font-size: 15px; opacity: 0.95; animation-duration:  85s; animation-delay: -30s; }
+    .cloud--2 { top: 30%;  font-size: 10px; opacity: 0.65; animation-duration: 140s; animation-delay: -95s; }
+    .cloud--3 { top: 44%;  font-size:  8px; opacity: 0.50; animation-duration: 170s; animation-delay: -60s; }
+    .cloud--4 { top: 63%;  font-size: 13px; opacity: 0.85; animation-duration: 105s; animation-delay: -70s; }
+    .cloud--5 { top: 78%;  font-size: 11px; opacity: 0.70; animation-duration: 125s; animation-delay: -15s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cloud { animation-play-state: paused; }
+    }
+
+    /* ── CENTER LABEL ───────────────────────────────────── */
+    .label {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .label span {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--text);
+    }
+
+    .label .dash { color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <pre class="cloud cloud--1" aria-hidden="true">
+        _.--~~--._
+    .-~'          `~.
+  .'                  `.
+ (                      )
+  `~.__.--~~--.__..--~~'</pre>
+
+  <pre class="cloud cloud--2" aria-hidden="true">
+      .-~~~-.
+   .-(       )-.
+  (             )
+   `~.._____..~'</pre>
+
+  <pre class="cloud cloud--3" aria-hidden="true">
+     .--.
+  .-(    ).
+ (___.__)__)</pre>
+
+  <pre class="cloud cloud--4" aria-hidden="true">
+       .--~~--.
+    .-(        )-.
+  .(              ).
+ (                  )
+  `~..__ __ __ __..~'</pre>
+
+  <pre class="cloud cloud--5" aria-hidden="true">
+      _  _
+    ( `   )_
+   (    )   `)
+  (_  (_ .  _)_)</pre>
+
+  <div class="label">
+    <span><span class="dash">──</span>&nbsp; under construction &nbsp;<span class="dash">──</span></span>
+  </div>
+
+</body>
+</html>
